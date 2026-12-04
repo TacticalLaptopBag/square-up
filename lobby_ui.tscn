@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://ddqoc8002tkxo"]
 
-[node name="LobbyUI" type="CenterContainer" unique_id=1742683536]
+[ext_resource type="Script" uid="uid://gg4jajo7lo3" path="res://src/lobby_ui.gd" id="1_hlmkj"]
+[ext_resource type="PackedScene" uid="uid://dp7u6kewb7m0s" path="res://player_nameplate.tscn" id="2_xjwml"]
+
+[node name="LobbyUI" type="CenterContainer" unique_id=1742683536 node_paths=PackedStringArray("nameplate_parent")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_hlmkj")
+nameplate_scn = ExtResource("2_xjwml")
+nameplate_parent = NodePath("PanelContainer/MarginContainer/VBoxContainer/Nameplate Container")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=277484104]
 layout_mode = 2
@@ -17,19 +23,33 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1374991604]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1115626631]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="PlayerNameplate" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1059286070]
+[node name="Nameplate Container" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1374991604]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/PlayerNameplate" unique_id=1417618706]
+[node name="PlayerNameplate" parent="PanelContainer/MarginContainer/VBoxContainer/Nameplate Container" unique_id=892366500 instance=ExtResource("2_xjwml")]
 layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/PlayerNameplate/MarginContainer" unique_id=1625324430]
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1242647356]
 layout_mode = 2
-text = "$PlayerName"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1065036921]
+layout_mode = 2
+alignment = 1
+
+[node name="Ready Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1982284902]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Ready"
+
+[node name="Leave Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=850393781]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Leave"
+
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ready Button" to="." method="_on_ready_button_toggled"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Leave Button" to="." method="_on_leave_button_pressed"]

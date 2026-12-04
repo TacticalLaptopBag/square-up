@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameConfig" format=3 uid="uid://dlnkv62is6rmg"]
+
+[ext_resource type="Script" uid="uid://b4t7auqthvxbp" path="res://src/game_config.gd" id="1_fnbpw"]
+[ext_resource type="PackedScene" uid="uid://bnwaev7xvxy0x" path="res://game.tscn" id="1_x27pt"]
+[ext_resource type="PackedScene" uid="uid://ddqoc8002tkxo" path="res://lobby_ui.tscn" id="2_hruu6"]
+[ext_resource type="PackedScene" uid="uid://i4infn1mj4nf" path="res://menu.tscn" id="3_w8frl"]
+
+[resource]
+script = ExtResource("1_fnbpw")
+menu_scn = ExtResource("3_w8frl")
+lobby_scn = ExtResource("2_hruu6")
+game_scn = ExtResource("1_x27pt")
+metadata/_custom_type_script = "uid://b4t7auqthvxbp"

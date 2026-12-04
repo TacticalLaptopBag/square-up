@@ -22,3 +22,7 @@ static func from_dict(id: int, dict: Dictionary[String, Variant]) -> PlayerInfo:
 		id,
 		dict["name"]
 	)
+
+
+func _to_string():
+	return "%s (%d)" % [name, id]
