@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://i4infn1mj4nf"]
+
+[ext_resource type="Script" uid="uid://ox17ujogflo0" path="res://src/menu.gd" id="1_lti8b"]
+[ext_resource type="PackedScene" uid="uid://ddqoc8002tkxo" path="res://lobby_ui.tscn" id="2_ouk20"]
+
+[node name="Menu" type="CenterContainer" unique_id=1543566796 node_paths=PackedStringArray("host_btn", "host_error", "port_input", "join_btn", "join_error", "address_input")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_lti8b")
+lobby_ui_scn = ExtResource("2_ouk20")
+host_btn = NodePath("PanelContainer/MarginContainer/HBoxContainer/Host Container/Host Button")
+host_error = NodePath("PanelContainer/MarginContainer/HBoxContainer/Host Container/Host Error")
+port_input = NodePath("PanelContainer/MarginContainer/HBoxContainer/Host Container/Port/Port LineEdit")
+join_btn = NodePath("PanelContainer/MarginContainer/HBoxContainer/Join Container/Join Button")
+join_error = NodePath("PanelContainer/MarginContainer/HBoxContainer/Join Container/Join Error")
+address_input = NodePath("PanelContainer/MarginContainer/HBoxContainer/Join Container/Address/Address LineEdit")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=264408345]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=378517070]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=722503756]
+layout_mode = 2
+alignment = 1
+
+[node name="Host Container" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=608191704]
+layout_mode = 2
+
+[node name="Host Error" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/Host Container" unique_id=21356854]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Error!"
+horizontal_alignment = 1
+
+[node name="Port" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/Host Container" unique_id=1964698191]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/Host Container/Port" unique_id=1240774338]
+layout_mode = 2
+text = "Port: "
+
+[node name="Port LineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/HBoxContainer/Host Container/Port" unique_id=651929955]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "7000"
+placeholder_text = "Port..."
+
+[node name="Host Button" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/Host Container" unique_id=2047557139]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Host"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1212273471]
+layout_mode = 2
+
+[node name="Join Container" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=844534580]
+layout_mode = 2
+
+[node name="Join Error" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/Join Container" unique_id=965256104]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Error!"
+horizontal_alignment = 1
+
+[node name="Address" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/Join Container" unique_id=578559664]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/Join Container/Address" unique_id=1609784529]
+layout_mode = 2
+text = "Address: "
+
+[node name="Address LineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/HBoxContainer/Join Container/Address" unique_id=1987880241]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "127.0.0.1:7000"
+placeholder_text = "Address..."
+
+[node name="Join Button" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/Join Container" unique_id=1286080466]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Join"

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bnwaev7xvxy0x"]
+
+[ext_resource type="Script" uid="uid://d2jlyflvv4ec2" path="res://src/game.gd" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://i4infn1mj4nf" path="res://menu.tscn" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://dvjgoiw2xgedb" path="res://icon.svg" id="3_feb5d"]
+
+[node name="Game" type="Node2D" unique_id=1790279259]
+script = ExtResource("1_e2o6t")
+menu_scn = ExtResource("2_feb5d")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=634636022]
+position = Vector2(600, 343)
+texture = ExtResource("3_feb5d")

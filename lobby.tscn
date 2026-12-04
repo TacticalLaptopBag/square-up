@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dxfkrv7bfbqp"]
+
+[ext_resource type="Script" uid="uid://cc2i43bfwa1k2" path="res://src/lobby.gd" id="1_ll2xe"]
+[ext_resource type="PackedScene" uid="uid://bnwaev7xvxy0x" path="res://game.tscn" id="2_xrgmn"]
+
+[node name="Lobby" type="Node" unique_id=1825524943]
+script = ExtResource("1_ll2xe")
+game_scn = ExtResource("2_xrgmn")
