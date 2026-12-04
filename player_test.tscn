@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b20ye2ag3x44b"]
+
+[ext_resource type="PackedScene" uid="uid://chbd0v01belq4" path="res://player.tscn" id="1_xys6k"]
+
+[sub_resource type="GDScript" id="GDScript_e0b2u"]
+script/source = "extends Node2D
+
+@onready var controller: CharacterController = $Player/CharacterBody2D
+
+
+func _process(delta: float) -> void:
+	controller.input_x = Input.get_axis(\"move_left\", \"move_right\")
+	controller.input_jump = Input.is_action_pressed(\"jump\")
+"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4fmxt"]
+
+[node name="PlayerTest" type="Node2D" unique_id=1774377870]
+script = SubResource("GDScript_e0b2u")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1284859038]
+position = Vector2(556, 496)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1773053546]
+shape = SubResource("WorldBoundaryShape2D_4fmxt")
+
+[node name="Player" parent="." unique_id=1892993329 instance=ExtResource("1_xys6k")]
+position = Vector2(550, 177)
