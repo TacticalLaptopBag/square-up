@@ -2,12 +2,27 @@
 
 [ext_resource type="Script" uid="uid://d2jlyflvv4ec2" path="res://src/game.gd" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://i4infn1mj4nf" path="res://menu.tscn" id="2_feb5d"]
-[ext_resource type="Texture2D" uid="uid://dvjgoiw2xgedb" path="res://icon.svg" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://b2xdo2avsy7s5" path="res://src/player_spawner.gd" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://chbd0v01belq4" path="res://player.tscn" id="4_7jktm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4fmxt"]
 
 [node name="Game" type="Node2D" unique_id=1790279259]
 script = ExtResource("1_e2o6t")
 menu_scn = ExtResource("2_feb5d")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=634636022]
-position = Vector2(600, 343)
-texture = ExtResource("3_feb5d")
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=950977044]
+_spawnable_scenes = PackedStringArray("uid://chbd0v01belq4")
+spawn_path = NodePath("Spawnpoint")
+spawn_limit = 2
+script = ExtResource("3_fc0e3")
+player_scn = ExtResource("4_7jktm")
+
+[node name="Spawnpoint" type="Node2D" parent="PlayerSpawner" unique_id=1171921349]
+position = Vector2(585, 279)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1754375406]
+position = Vector2(583, 566)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1746642649]
+shape = SubResource("WorldBoundaryShape2D_4fmxt")

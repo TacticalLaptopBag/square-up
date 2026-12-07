@@ -113,6 +113,9 @@ func _ready():
 
 
 func _physics_process(delta: float):
+	if not is_multiplayer_authority():
+		return
+	
 	# Apply gravity
 	if _gravity_vel.y >= 0 && is_on_floor():
 		_gravity_vel = Vector2.ZERO
@@ -194,6 +197,9 @@ func _physics_process(delta: float):
 		
 		
 func _process(delta: float):
+	if not is_multiplayer_authority():
+		return
+	
 	if _down_sliding:
 		return
 		
@@ -234,6 +240,9 @@ func limit_control_velocity():
 
 
 func jump():
+	if not is_multiplayer_authority():
+		return
+	
 	if not enabled:
 		return
 	if not jump_enabled:

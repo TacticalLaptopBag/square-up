@@ -12,7 +12,6 @@ func _ready() -> void:
 
 
 func _on_players_loaded(channel: String):
-	print("All players ready on channel "+channel)
 	_start.rpc(Time.get_unix_time_from_system() + 3)
 
 
