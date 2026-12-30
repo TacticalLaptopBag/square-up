@@ -5,5 +5,5 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>SquareUp</RootNamespace>
   </PropertyGroup>
-  <Import Project="addons/purr/csharp/PurrNet.Cheetah.Godot.props" />
+  <Import Project="addons/purr/csharp/PurrNet.Cheetah.Godot.props"/>
 </Project>

@@ -3,9 +3,6 @@ namespace SquareUp;
 using PurrNet.Cheetah;
 using Godot;
 
-/// <summary>
-/// The base controller for all characters, controlled by the player or by NPCs
-/// </summary>
 public partial class PlayerController : SimulatedCharacterBody2D
 {
     [Export] public float Speed;
@@ -28,21 +25,35 @@ public partial class PlayerController : SimulatedCharacterBody2D
     private Vector2 _controlVelocity;
     private Vector2 _gravityVelocity;
     private bool _cancelCoyoteTime;
+    private bool _previousIsJumping;
 
     [Simulate]
     void SimulateGravity()
     {
+        if (_gravityVelocity.Y > 0 && IsOnFloor())
+        {
+            _gravityVelocity = Vector2.Zero;
+            return;
+        }
+
+        if (IsOnCeiling())
+        {
+            _gravityVelocity.Y = 0;
+        }
+        
         var isJumping = Input.IsActionPressed("jump");
-        if (Input.IsActionJustPressed("jump"))
+        var justJumped = !_previousIsJumping && isJumping;
+        View(() => GD.Print($"{isJumping} | {justJumped}"));
+        if (IsOnFloor() && justJumped)
         {
             TryJump();
         }
 
         float gravityForce;
-        if (_gravityVelocity.Y > 0)
+        if (_gravityVelocity.Y < 0)
         {
             gravityForce = AlwaysFullJump || isJumping
-                ? JumpVelocity
+                ? JumpGravity
                 : FallGravity * JumpCancelMultiplier;
         }
         else
@@ -53,6 +64,7 @@ public partial class PlayerController : SimulatedCharacterBody2D
         gravityForce *= Match.DeltaTime;
 
         _gravityVelocity.Y += gravityForce;
+        _previousIsJumping = isJumping;
     }
     
     [Simulate]
@@ -66,6 +78,13 @@ public partial class PlayerController : SimulatedCharacterBody2D
             GetAxisControl(_controlVelocity.X, direction.X, speed, Match.DeltaTime),
             0
         );
+    }
+
+    [Simulate]
+    void SimulateMovement()
+    {
+        Velocity = _controlVelocity + _gravityVelocity;
+        MoveAndSlide();
     }
 
     private void TryJump()
