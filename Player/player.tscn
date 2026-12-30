@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="3_gwnis"]
 [ext_resource type="Script" uid="uid://d3m328gt3jsln" path="res://src/Gun.cs" id="4_fhl08"]
 [ext_resource type="Texture2D" uid="uid://bf7e6807adb0o" path="res://Player/Guns/Pistol.png" id="4_k53q1"]
+[ext_resource type="AudioStream" uid="uid://d2270wjhva6e2" path="res://Player/Guns/Heavy Gun Reload.wav" id="5_fhl08"]
+[ext_resource type="AudioStream" uid="uid://8mxwkekmaxsp" path="res://Player/Guns/Titan Handgun.wav" id="5_od3ui"]
 [ext_resource type="PackedScene" uid="uid://ikc0qxiabk4r" path="res://Player/Guns/bullet.tscn" id="5_vtle1"]
+[ext_resource type="Script" uid="uid://bhlmxkydw7qla" path="res://src/audio_player_signal_receiver.gd" id="6_vtle1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
 size = Vector2(32, 32)
@@ -48,6 +51,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8fba5"]
+playback_mode = 2
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("5_od3ui")
+
 [node name="Player" type="CharacterBody2D" unique_id=914831272 node_paths=PackedStringArray("FlipSprites", "FlipNodes") groups=["player"]]
 texture_filter = 1
 collision_layer = 17
@@ -81,6 +90,17 @@ script = ExtResource("4_fhl08")
 BulletScene = ExtResource("5_vtle1")
 metadata/_custom_type_script = "uid://bwpv0layc62cw"
 
+[node name="GunShotAudioPlayer" type="AudioStreamPlayer2D" parent="Gun" unique_id=1476296581]
+stream = SubResource("AudioStreamRandomizer_8fba5")
+script = ExtResource("6_vtle1")
+
+[node name="GunReloadAudioPlayer" type="AudioStreamPlayer2D" parent="Gun" unique_id=1902617738]
+stream = ExtResource("5_fhl08")
+script = ExtResource("6_vtle1")
+
 [node name="Pistol" type="Sprite2D" parent="Gun" unique_id=829123038]
 position = Vector2(-9, 3)
 texture = ExtResource("4_k53q1")
+
+[connection signal="Reloaded" from="Gun" to="Gun/GunReloadAudioPlayer" method="play_sound"]
+[connection signal="Shot" from="Gun" to="Gun/GunShotAudioPlayer" method="play_sound"]
