@@ -11,10 +11,12 @@ script = ExtResource("1_4ntmi")
 Speed = 512.0
 AirSpeed = 1.0
 Acceleration = 8.0
-Deceleration = 4.0
+Deceleration = 6.0
 JumpHeight = 256.0
 JumpTimeToPeak = 0.55
 JumpTimeToDescent = 0.45
+JumpBuffer = 0.3
+CoyoteTime = 0.15
 Rewind = null
 metadata/_custom_type_script = "uid://dgbbiugv1hlfi"
 

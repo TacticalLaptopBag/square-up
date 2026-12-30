@@ -17,6 +17,9 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Export] public float JumpTimeToPeak;
     [Export] public float JumpTimeToDescent;
     [Export] public float JumpCancelMultiplier = 2f;
+
+    [Export] public float JumpBuffer;
+    [Export] public float CoyoteTime;
     
     public float FallGravity => (2.0f * JumpHeight / (JumpTimeToDescent * JumpTimeToDescent)) * GravityScale;
     public float JumpGravity => (2.0f * JumpHeight / (JumpTimeToPeak * JumpTimeToPeak)) * GravityScale;
@@ -26,6 +29,9 @@ public partial class PlayerController : SimulatedCharacterBody2D
     private Vector2 _gravityVelocity;
     private bool _cancelCoyoteTime;
     private bool _previousIsJumping;
+    private float _lastJumpRequestTime;
+    private float _lastGroundedTime;
+    private bool _jumped;
 
     [Simulate]
     void SimulateGravity()
@@ -43,12 +49,14 @@ public partial class PlayerController : SimulatedCharacterBody2D
         
         var isJumping = Input.IsActionPressed("jump");
         var justJumped = !_previousIsJumping && isJumping;
-        View(() => GD.Print($"{isJumping} | {justJumped}"));
-        if (IsOnFloor() && justJumped)
+        if (justJumped)
+        {
+            TryJump();
+        } else if (isJumping && Match.Time - _lastJumpRequestTime <= JumpBuffer)
         {
             TryJump();
         }
-
+        
         float gravityForce;
         if (_gravityVelocity.Y < 0)
         {
@@ -70,6 +78,11 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Simulate]
     void SimulateControl()
     {
+        if (IsOnWall())
+        {
+            _controlVelocity.X = 0;
+        }
+        
         var inputX = Input.GetAxis("move_left", "move_right");
         var speed = IsOnFloor() ? Speed : Speed * AirSpeed;
         var direction = new Vector2(inputX, 0);
@@ -85,17 +98,26 @@ public partial class PlayerController : SimulatedCharacterBody2D
     {
         Velocity = _controlVelocity + _gravityVelocity;
         MoveAndSlide();
+        if (IsOnFloor())
+        {
+            _lastGroundedTime = Match.Time;
+            if (_jumped)
+            {
+                _jumped = false;
+            }
+        }
     }
 
     private void TryJump()
     {
-        if (!IsOnFloor())
+        _lastJumpRequestTime = Match.Time;
+        if (!IsOnFloor() && (_jumped || Match.Time - _lastGroundedTime > CoyoteTime))
         {
             return;
         }
 
-        _cancelCoyoteTime = true;
         _gravityVelocity.Y = JumpVelocity;
+        _jumped = true;
     }
 
     private float GetAxisControl(float currentVelocity, float direction, float speed, float delta)
