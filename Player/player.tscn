@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bnxu8n5f77x6a"]
+
+[ext_resource type="Script" uid="uid://d3sb1re27ukvq" path="res://src/Mover.cs" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://dvjgoiw2xgedb" path="res://icon.svg" id="2_btcbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
+size = Vector2(128, 128)
+
+[node name="Player" type="CharacterBody2D" unique_id=914831272]
+script = ExtResource("1_4ntmi")
+Speed = 12800.0
+Rewind = null
+metadata/_custom_type_script = "uid://dgbbiugv1hlfi"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1817421012]
+texture = ExtResource("2_btcbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610505354]
+shape = SubResource("RectangleShape2D_gwnis")
+
+[node name="Player" type="Node2D" parent="." unique_id=1178153936]

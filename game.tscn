@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bnwaev7xvxy0x"]
+
+[ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bnxu8n5f77x6a" path="res://Player/player.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://l5ljokj31bun" path="res://src/MultiplayerUI.cs" id="3_feb5d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pv2mi"]
+size = Vector2(1584, 102)
+
+[node name="World" type="Node2D" unique_id=867924190]
+
+[node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=576670744 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("1_80nbo")
+player_scene = ExtResource("2_e2o6t")
+spawn_points = [NodePath("Spawn1"), NodePath("Spawn2")]
+metadata/_custom_type_script = "uid://bmr56wy40ytar"
+
+[node name="Spawn1" type="Node2D" parent="PurrPlayerSpawner2D" unique_id=368880680]
+position = Vector2(281, 380)
+
+[node name="Spawn2" type="Node2D" parent="PurrPlayerSpawner2D" unique_id=139910972]
+position = Vector2(860, 377)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1196351226]
+position = Vector2(581, 556)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1766098161]
+shape = SubResource("RectangleShape2D_pv2mi")
+
+[node name="MultiplayerUI" type="Control" parent="." unique_id=888441743 node_paths=PackedStringArray("RoomLabel", "RoomCode")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("3_feb5d")
+RoomLabel = NodePath("VBoxContainer/Room")
+RoomCode = NodePath("VBoxContainer/Room Code")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MultiplayerUI" unique_id=1086141099]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 58.0
+
+[node name="Room" type="Label" parent="MultiplayerUI/VBoxContainer" unique_id=1710722753]
+layout_mode = 2
+
+[node name="Room Code" type="LineEdit" parent="MultiplayerUI/VBoxContainer" unique_id=1473393581]
+layout_mode = 2
+size_flags_vertical = 4
+placeholder_text = "Room Code"
+
+[node name="Host Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=1999190336]
+layout_mode = 2
+text = "Host"
+
+[node name="Join Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=404889617]
+layout_mode = 2
+text = "Join"
+
+[node name="Leave Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=24748947]
+layout_mode = 2
+text = "Leave"
+
+[connection signal="pressed" from="MultiplayerUI/VBoxContainer/Host Button" to="MultiplayerUI" method="OnHostButtonPressed"]
+[connection signal="pressed" from="MultiplayerUI/VBoxContainer/Join Button" to="MultiplayerUI" method="OnJoinButtonPressed"]
+[connection signal="pressed" from="MultiplayerUI/VBoxContainer/Leave Button" to="MultiplayerUI" method="OnLeaveButtonPressed"]
