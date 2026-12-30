@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ikc0qxiabk4r"]
+
+[ext_resource type="Script" uid="uid://bv8bsl51khwcu" path="res://src/Bullet.cs" id="1_p6d1m"]
+[ext_resource type="Texture2D" uid="uid://dugapmcwvvxnk" path="res://Player/Guns/Bullet.png" id="2_pyqvx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc0e3"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D" unique_id=1574232402]
+texture_filter = 1
+collision_mask = 17
+script = ExtResource("1_p6d1m")
+Speed = 768.0
+ExpireTime = 3.0
+metadata/_custom_type_script = "uid://cntr4j81fd0my"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1827197346]
+shape = SubResource("CircleShape2D_fc0e3")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=1184328082]
+texture = ExtResource("2_pyqvx")

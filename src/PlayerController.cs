@@ -5,6 +5,9 @@ using Godot;
 
 public partial class PlayerController : SimulatedCharacterBody2D
 {
+    [Export] public Node2D[] FlipSprites;
+    [Export] public Node2D[] FlipNodes;
+    
     [Export] public float Speed;
     [Export] public float AirSpeed;
     [Export] public float Acceleration;
@@ -20,6 +23,8 @@ public partial class PlayerController : SimulatedCharacterBody2D
 
     [Export] public float JumpBuffer;
     [Export] public float CoyoteTime;
+
+    public int FacingDirection = 1;
     
     public float FallGravity => (2.0f * JumpHeight / (JumpTimeToDescent * JumpTimeToDescent)) * GravityScale;
     public float JumpGravity => (2.0f * JumpHeight / (JumpTimeToPeak * JumpTimeToPeak)) * GravityScale;
@@ -28,10 +33,13 @@ public partial class PlayerController : SimulatedCharacterBody2D
     private Vector2 _controlVelocity;
     private Vector2 _gravityVelocity;
     private bool _cancelCoyoteTime;
+    private int _previousFacingDirection = 1;
     private bool _previousIsJumping;
+    private bool _previousIsOnWall;
     private float _lastJumpRequestTime;
     private float _lastGroundedTime;
     private bool _jumped;
+    private int _inputDirection = 1;
 
     [Simulate]
     void SimulateGravity()
@@ -78,12 +86,14 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Simulate]
     void SimulateControl()
     {
-        if (IsOnWall())
+        var justHitWall = !_previousIsOnWall && IsOnWall();
+        if (justHitWall)
         {
             _controlVelocity.X = 0;
+            _inputDirection *= -1;
         }
-        
-        var inputX = Input.GetAxis("move_left", "move_right");
+
+        var inputX = Input.GetActionStrength("move") * _inputDirection;
         var speed = IsOnFloor() ? Speed : Speed * AirSpeed;
         var direction = new Vector2(inputX, 0);
 
@@ -91,6 +101,36 @@ public partial class PlayerController : SimulatedCharacterBody2D
             GetAxisControl(_controlVelocity.X, direction.X, speed, Match.DeltaTime),
             0
         );
+
+        _previousIsOnWall = IsOnWall();
+        
+        if (direction.X > 0)
+        {
+            FacingDirection = 1;
+        } else if (direction.X < 0)
+        {
+            FacingDirection = -1;
+        }
+        if (_previousFacingDirection != FacingDirection)
+        {
+            View(() => {
+                // Flip sprites
+                foreach (var node in FlipSprites)
+                {
+                    node.Set("flip_h", FacingDirection < 0);
+                }
+            });
+            
+            // Flip position
+            foreach (var node in FlipNodes)
+            {
+                var flippedPos = node.Position;
+                flippedPos.X *= -1;
+                node.Position = flippedPos;
+            }
+        }
+
+        _previousFacingDirection = FacingDirection;
     }
 
     [Simulate]
@@ -107,7 +147,7 @@ public partial class PlayerController : SimulatedCharacterBody2D
             }
         }
     }
-
+    
     private void TryJump()
     {
         _lastJumpRequestTime = Match.Time;

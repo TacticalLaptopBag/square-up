@@ -30,13 +30,19 @@ public partial class MultiplayerUI : Control
     private void OnHostButtonPressed()
     {
         GD.Print("Hosting...");
-        Session.Open();
+        Session.Open(7777);
     }
 
     private void OnJoinButtonPressed()
     {
         GD.Print($"Joining room {RoomCode.Text}...");
         Session.Join(RoomCode.Text.StripEdges());
+    }
+
+    private void OnConnectButtonPressed()
+    {
+        GD.Print($"Direct connection to {RoomCode.Text}:7777...");
+        Session.ConnectTo(RoomCode.Text.StripEdges());
     }
     
     private void OnLeaveButtonPressed()

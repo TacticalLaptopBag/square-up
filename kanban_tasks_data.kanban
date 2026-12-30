@@ -1,0 +1,132 @@
+{
+	"categories": [
+		{
+			"uuid": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"title": "Task",
+			"color": "569eff"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "68e53431-2402-47b3-963d-1c4ca0e6cb3d",
+			"title": "Todo",
+			"tasks": [
+				"7e5a44a2-c4ec-40b8-97ba-1289b8c323b1",
+				"d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613",
+				"0d8ea3be-12d7-4c20-be33-061f3f2ddaea",
+				"95f128e0-6c24-4ab7-b4dd-7226046856a1",
+				"e61a8380-06a1-42f3-8ecc-412b4ddd9a33",
+				"9cd98c85-458c-4bd9-9386-e819bb12ae72",
+				"1d2901e3-5153-4e32-9ebf-f9c070f7b064",
+				"37517e12-ee24-40b5-aa94-decc242e4a22",
+				"ebe25b50-17e0-474c-9480-c8df34314563"
+			]
+		},
+		{
+			"uuid": "68b3be1a-29a5-452c-af53-6956c89ce64f",
+			"title": "Doing",
+			"tasks": [
+				"0c74eab3-445e-4e8e-9441-980ca4bad9af"
+			]
+		},
+		{
+			"uuid": "1e6c5ca2-a638-4ad5-9f71-5e392e53eedb",
+			"title": "Done",
+			"tasks": [
+				"d741bf4c-0f98-456a-ac31-7a86f1c14a55"
+			]
+		}
+	],
+	"tasks": [
+		{
+			"uuid": "d741bf4c-0f98-456a-ac31-7a86f1c14a55",
+			"title": "Create gun",
+			"description": "Shoot a bit faster than walkspeed",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "0c74eab3-445e-4e8e-9441-980ca4bad9af",
+			"title": "Limited ammo for gun",
+			"description": "3 bullets ought to do the trick",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "7e5a44a2-c4ec-40b8-97ba-1289b8c323b1",
+			"title": "Reload gun",
+			"description": "If gun isn't shot for the reload time, gun refills to full. Don't reset timer if player shoots while empty.",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613",
+			"title": "Map loading system",
+			"description": "There can be multiple maps. Create two or three as a test and then swap between them.",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "0d8ea3be-12d7-4c20-be33-061f3f2ddaea",
+			"title": "Power Up Pickup",
+			"description": "",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "95f128e0-6c24-4ab7-b4dd-7226046856a1",
+			"title": "Power Up Spawner",
+			"description": "",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "e61a8380-06a1-42f3-8ecc-412b4ddd9a33",
+			"title": "Power Up - Front Shield",
+			"description": "Puts a shield in front of you, so you can only get hit from behind. Expires after 10 seconds.",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "9cd98c85-458c-4bd9-9386-e819bb12ae72",
+			"title": "Power Up - Direction Switch",
+			"description": "Inverts movement direction when you stop. e.g. if you move and go right, pressing move again will move you left",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "1d2901e3-5153-4e32-9ebf-f9c070f7b064",
+			"title": "Power Up - Shotgun",
+			"description": "Replaces the gun with a 5-shot pattern in a fixed spread with a short range",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "37517e12-ee24-40b5-aa94-decc242e4a22",
+			"title": "Power Up - Laser Gun",
+			"description": "Replaces the gun with a laser - instant hit instead of projectile",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "ebe25b50-17e0-474c-9480-c8df34314563",
+			"title": "Power Up - Sticky Walls",
+			"description": "Players stick to walls and must jump to unstick from them",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		}
+	],
+	"layout": {
+		"columns": [
+			[
+				"68e53431-2402-47b3-963d-1c4ca0e6cb3d"
+			],
+			[
+				"68b3be1a-29a5-452c-af53-6956c89ce64f"
+			],
+			[
+				"1e6c5ca2-a638-4ad5-9f71-5e392e53eedb"
+			]
+		]
+	}
+}

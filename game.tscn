@@ -31,6 +31,20 @@ position = Vector2(581, 556)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1766098161]
 shape = SubResource("RectangleShape2D_pv2mi")
 
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1700453362]
+position = Vector2(48, 399)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1810168984]
+shape = SubResource("RectangleShape2D_pv2mi")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1588712298]
+position = Vector2(1102, 374)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1828491250]
+shape = SubResource("RectangleShape2D_pv2mi")
+
 [node name="MultiplayerUI" type="Control" parent="." unique_id=888441743 node_paths=PackedStringArray("RoomLabel", "RoomCode")]
 layout_mode = 3
 anchors_preset = 15
@@ -50,7 +64,7 @@ metadata/_edit_use_anchors_ = true
 [node name="VBoxContainer" type="VBoxContainer" parent="MultiplayerUI" unique_id=1086141099]
 layout_mode = 1
 offset_right = 120.0
-offset_bottom = 58.0
+offset_bottom = 198.0
 
 [node name="Room" type="Label" parent="MultiplayerUI/VBoxContainer" unique_id=1710722753]
 layout_mode = 2
@@ -58,22 +72,31 @@ layout_mode = 2
 [node name="Room Code" type="LineEdit" parent="MultiplayerUI/VBoxContainer" unique_id=1473393581]
 layout_mode = 2
 size_flags_vertical = 4
+focus_mode = 1
 placeholder_text = "Room Code"
 
 [node name="Host Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=1999190336]
 layout_mode = 2
+focus_mode = 0
 text = "Host"
 
 [node name="Join Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=404889617]
 layout_mode = 2
+focus_mode = 0
 text = "Join"
+
+[node name="Connect Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=1191184542]
+layout_mode = 2
+focus_mode = 0
+text = "Connect"
 
 [node name="Leave Button" type="Button" parent="MultiplayerUI/VBoxContainer" unique_id=24748947]
 layout_mode = 2
+focus_mode = 0
 text = "Leave"
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1059794899]
-position = Vector2(552, 437)
+position = Vector2(564, 444)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1053083667]
 shape = SubResource("RectangleShape2D_7jktm")
@@ -84,4 +107,5 @@ texture = ExtResource("4_fc0e3")
 
 [connection signal="pressed" from="MultiplayerUI/VBoxContainer/Host Button" to="MultiplayerUI" method="OnHostButtonPressed"]
 [connection signal="pressed" from="MultiplayerUI/VBoxContainer/Join Button" to="MultiplayerUI" method="OnJoinButtonPressed"]
+[connection signal="pressed" from="MultiplayerUI/VBoxContainer/Connect Button" to="MultiplayerUI" method="OnConnectButtonPressed"]
 [connection signal="pressed" from="MultiplayerUI/VBoxContainer/Leave Button" to="MultiplayerUI" method="OnLeaveButtonPressed"]
