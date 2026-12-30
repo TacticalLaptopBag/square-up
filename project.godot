@@ -14,6 +14,14 @@ config/name="Square Up"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Purr="*res://addons/purr/runtime/purr_runner.gd"
+
+[debug]
+
+gdscript/warnings/unused_signal=0
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -22,6 +30,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Square Up"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/purr/plugin.cfg")
 
 [gui]
 

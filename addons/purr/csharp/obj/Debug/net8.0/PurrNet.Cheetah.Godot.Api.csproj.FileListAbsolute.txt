@@ -1,0 +1,14 @@
+/home/stephen/dev/game/square-up/addons/purr/csharp/bin/Debug/net8.0/PurrNet.Cheetah.Godot.Api.deps.json
+/home/stephen/dev/game/square-up/addons/purr/csharp/bin/Debug/net8.0/PurrNet.Cheetah.Godot.Api.dll
+/home/stephen/dev/game/square-up/addons/purr/csharp/bin/Debug/net8.0/PurrNet.Cheetah.Godot.Api.pdb
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.csproj.AssemblyReference.cache
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.GeneratedMSBuildEditorConfig.editorconfig
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.AssemblyInfoInputs.cache
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.AssemblyInfo.cs
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.csproj.CoreCompileInputs.cache
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.sourcelink.json
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.dll
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/refint/PurrNet.Cheetah.Godot.Api.dll
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet.Cheetah.Godot.Api.pdb
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/ref/PurrNet.Cheetah.Godot.Api.dll
+/home/stephen/dev/game/square-up/addons/purr/csharp/obj/Debug/net8.0/PurrNet..4161DA68.Up2Date

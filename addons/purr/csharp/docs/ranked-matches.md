@@ -1,0 +1,92 @@
+<!-- Written by the framework's docs tool from its shared page ranked-matches.md: edit that page and write it again, not this file. -->
+
+# Ranked matches: choose who plays
+
+In a ranked match, your server decides who plays. It creates the match and gives each player a **pass**. A pass works like
+a room code, but only for that player.
+
+When you [check the match](check-match.md), the result has your own account IDs in it, so you know who to reward.
+
+## Before you start
+
+You need:
+
+- A game that plays in [Consensus rooms](consensus.md), with its [PurrNet project linked](link-project.md).
+- A server that knows which players are signed in.
+- The `@purrnet/consensus` package and your secret key on that server. See
+  [Check a finished match](check-match.md#before-you-start).
+
+## 1. Create the match
+
+Do this when your matchmaker has found the players:
+
+```js
+import { ConsensusServer } from "@purrnet/consensus";
+
+const consensus = new ConsensusServer({ secretKey: process.env.PURRNET_SECRET_KEY });
+
+const { passes } = await consensus.create({
+    name: "ranked-8841",
+    players: ["acc_1", "acc_2"],
+});
+
+await sendToPlayer("acc_1", passes["acc_1"]);
+await sendToPlayer("acc_2", passes["acc_2"]);
+```
+
+`sendToPlayer` is your own function. Send each player only their own pass: whoever has it can play as them.
+
+| Option | Meaning |
+|---|---|
+| `name` | Your name for the match. Use a new one each time. |
+| `players` | Your account IDs. The first one is player 1. Other players never see them. |
+| `region` | Optional. Where the match runs, like `"france"`. By default, near the first player to join. |
+| `expiresIn` | Optional. How many seconds players have to start the match. By default, one hour. |
+| `build` | Optional. Only allow this build of the game. |
+
+If the request fails, send it again with the same name and players. You get the same passes.
+
+## 2. Join with the pass
+
+Every player joins with their pass. Nobody has to open the room first.
+
+```csharp
+Session.Join(pass);
+```
+
+- To come back after a lost connection or a restart, join with the same pass.
+- Everyone needs the same build of the game.
+- A match can be played once. After that, its passes stop working.
+
+## 3. Check the result
+
+When the match is over, [check it](check-match.md). The players in the result are your account IDs:
+
+```js
+const match = await consensus.named("ranked-8841");
+const { status, result } = await consensus.check(match);
+
+if (status === "finished") {
+    console.log(result.winner);    // "acc_2"
+}
+```
+
+If you [check every match automatically](check-every-match.md), you also hear about rooms that anyone could join. Those have
+no `match.players`, so you can skip them.
+
+## From another language
+
+Create the match over HTTPS:
+
+```bash
+curl https://purrnet.dev/api/consensus/matches \
+  -H "Authorization: Bearer $PURRNET_SECRET_KEY" -H "Content-Type: application/json" \
+  -d '{ "name": "ranked-8841", "players": ["acc_1", "acc_2"] }'
+```
+
+The answer contains the match's `id` and the `passes`.
+
+## Good to know
+
+[Your own check of who joins](who-joins.md) doesn't run in these matches, because no player is the host. The passes replace
+it.

@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "Q2JbSYMtG8s=",
+  "success": true,
+  "projectFilePath": "/home/stephen/dev/game/square-up/addons/purr/csharp/PurrNet.Cheetah.Godot.Api.csproj",
+  "expectedPackageFiles": [
+    "/home/stephen/.nuget/packages/godot.sourcegenerators/4.4.0/godot.sourcegenerators.4.4.0.nupkg.sha512",
+    "/home/stephen/.nuget/packages/godotsharp/4.4.0/godotsharp.4.4.0.nupkg.sha512",
+    "/home/stephen/.nuget/packages/microsoft.netcore.app.ref/8.0.34/microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "/home/stephen/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.34/microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
+  ],
+  "logs": []
+}

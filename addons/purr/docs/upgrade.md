@@ -1,0 +1,97 @@
+<!-- Written by the framework's docs tool from its shared page upgrade.md: edit that page and write it again, not this file. -->
+
+# Installing and upgrading
+
+The package and the `purr` command go together: `purr` builds your game, and each version of the package fits one
+version of it. A released package downloads its own `purr` the first time it's needed, and the build waits for it.
+Each version is kept in its own folder under your local application data (`PurrNet/Cheetah/purr/`), so projects on
+different versions don't get in each other's way, and a Unity, a Godot and a web project of one version share it.
+
+## Installing
+
+1. Download [the addon's zip](https://github.com/PurrNet/Cheetah-Godot/archive/refs/heads/main.zip).
+2. In Godot's **AssetLib** tab, press **Import...** and pick the zip. Tick **Ignore Asset Root**, then press
+   **Install**.
+3. Turn on **Project > Project Settings > Plugins > PurrNet Cheetah**.
+
+To pin a release, copy the addon of its tag (`v0.3.0` here) into your project instead:
+
+```
+git clone --depth 1 --branch v0.3.0 https://github.com/PurrNet/Cheetah-Godot.git
+cp -R Cheetah-Godot/addons/purr Cheetah-Godot/addons/purrnet <your project>/addons/
+```
+
+The addon fetches its `purr` the first time it's needed. The **Cheetah** panel at the bottom of the editor shows how
+far it is, and Play waits until it is there.
+
+## Another purr
+
+A `purr` you built yourself, or a cache of your own on a build server, is named here. It must be the version of the
+package, or a development build of it: another one is refused, with both versions.
+
+On a build server, or for one run, name it in the `PURR_COMMAND` environment variable. That comes before the project's own
+setting. `PURR_TOOLCHAINS` names the folder downloads are kept in.
+
+The setting is **Editor Settings > Cheetah > Purr Path**.
+
+## What purr writes
+
+The built game is in `.godot/purr`, which Godot's own `.godot` folder holds. Nothing there is yours to edit.
+
+## Upgrading
+
+While a newer release is out, the **Cheetah** panel at the bottom of the editor says so. Press **Update**, then **Restart**.
+An addon you keep as a Git clone is left alone.
+
+To do it by hand, close Godot, delete `addons/purr` and `addons/purrnet`, and copy the new ones in their place. Copied over the old ones,
+files the new version no longer has stay behind, and a C# project then doesn't compile. Open the project: the addon fetches the new version's
+`purr`. (If you set Purr Path or `PURR_COMMAND`, update it to the matching version or clear it so the addon uses its own.)
+
+## From 0.56 and older
+
+What a function is for is written above it now, in a comment that starts with `#@`, where it was a call in `_ready`:
+
+```gdscript
+# Before
+func _ready() -> void:
+    Simulated.on(tick, _move)
+    Simulated.on(damaged, _on_damaged)
+    Simulated.command(buy).with_ownership()
+
+# After
+#@simulate
+func _move(delta: float) -> void:
+
+#@on(damaged)
+func _on_damaged(amount: int) -> void:
+
+#@command @with_ownership
+func buy(item: int) -> void:
+```
+
+- **Write new scripts with these [attributes](scripts.md#attributes).** The old calls are obsolete. They still work, and each
+  one is a warning (`PGD0133`) that gives the new line and where it goes.
+- **To change them all at once**, open **Project > Tools > Cheetah: Update Scripts**. It moves every call of the project's
+  scripts to its function or field and leaves the rest of the file as it is. Commit your project first, so you can look
+  through what it changed.
+- **Godot 4.5** is the oldest version the addon runs on.
+- **Godot's `unused_signal` warning** is turned off in the project's settings, once. A signal that is heard by a `#@on(...)` and
+  emitted by another script looks unused to Godot. Turn it back on in **Project Settings > Debug > GDScript** if you want it.
+
+## From 0.55 and older
+
+A match no longer starts by itself as a level loads: it starts when
+[something starts it](network.md#what-starts-a-match), the start flags or your code. With no flag set and no call to
+`Session`, pressing Play starts no match and spawns no player.
+
+- **The main scene** used to play alone. The start flags in **Project Settings > Cheetah > Testing** start a match now, on by
+  default: a game you run from the editor meets the others in this computer's test room.
+- **A game whose menu decides** clears the flags and calls `Session`'s start, open or a join. In no match, open starts one.
+- **Leaving a match** used to start one of this machine's own, and now leaves you in none. Where the game should go on alone,
+  call start after it.
+- **A test run with `--script`** calls `Session.start()` itself.
+- **Hosting Mode** has two more choices, **Dedicated Server** and **Single Player**.
+
+## From PurrNet Simulation (0.15 and older)
+
+Upgrade the addon as above, then rename the `[purr]` section of `project.godot` to `[cheetah]`.
