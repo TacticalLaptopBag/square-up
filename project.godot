@@ -419,6 +419,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [layer_names]
 
+2d_physics/layer_1="Default"
+2d_physics/layer_2="Bullets"
 2d_physics/layer_5="Players"
 
 [physics]
