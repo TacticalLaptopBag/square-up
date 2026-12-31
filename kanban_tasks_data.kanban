@@ -11,8 +11,6 @@
 			"uuid": "68e53431-2402-47b3-963d-1c4ca0e6cb3d",
 			"title": "Todo",
 			"tasks": [
-				"7e5a44a2-c4ec-40b8-97ba-1289b8c323b1",
-				"d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613",
 				"0d8ea3be-12d7-4c20-be33-061f3f2ddaea",
 				"95f128e0-6c24-4ab7-b4dd-7226046856a1",
 				"e61a8380-06a1-42f3-8ecc-412b4ddd9a33",
@@ -26,14 +24,16 @@
 			"uuid": "68b3be1a-29a5-452c-af53-6956c89ce64f",
 			"title": "Doing",
 			"tasks": [
-				"0c74eab3-445e-4e8e-9441-980ca4bad9af"
+				"d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613"
 			]
 		},
 		{
 			"uuid": "1e6c5ca2-a638-4ad5-9f71-5e392e53eedb",
 			"title": "Done",
 			"tasks": [
-				"d741bf4c-0f98-456a-ac31-7a86f1c14a55"
+				"d741bf4c-0f98-456a-ac31-7a86f1c14a55",
+				"0c74eab3-445e-4e8e-9441-980ca4bad9af",
+				"7e5a44a2-c4ec-40b8-97ba-1289b8c323b1"
 			]
 		}
 	],
