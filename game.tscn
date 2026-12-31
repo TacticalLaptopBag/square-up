@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnwaev7xvxy0x"]
 
 [ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="1_80nbo"]
-[ext_resource type="PackedScene" uid="uid://bnxu8n5f77x6a" path="res://Player/player.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bnxu8n5f77x6a" path="res://Player/player_character.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://l5ljokj31bun" path="res://src/MultiplayerUI.cs" id="3_feb5d"]
 [ext_resource type="Texture2D" uid="uid://dvjgoiw2xgedb" path="res://icon.svg" id="4_fc0e3"]
 

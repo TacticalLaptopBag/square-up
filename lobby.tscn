@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dxfkrv7bfbqp"]
+
+[ext_resource type="PackedScene" uid="uid://blnkgtmegx5x0" path="res://UI/player_customization_panel.tscn" id="1_xrgmn"]
+[ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="2_2wvic"]
+[ext_resource type="PackedScene" uid="uid://18vom1i4cb2w" path="res://Player/player.tscn" id="3_2wvic"]
+
+[node name="Lobby" type="Node2D" unique_id=417242409]
+texture_filter = 1
+
+[node name="UI" type="Control" parent="." unique_id=1058896974]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1142.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerCustomization" type="HBoxContainer" parent="UI" unique_id=370338480]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -81.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="PlayerPanel" parent="UI/PlayerCustomization" unique_id=1528501664 instance=ExtResource("1_xrgmn")]
+layout_mode = 2
+
+[node name="OpponentPanel" parent="UI/PlayerCustomization" unique_id=2067859637 node_paths=PackedStringArray("Buttons") instance=ExtResource("1_xrgmn")]
+layout_mode = 2
+IsOpponent = true
+Buttons = [NodePath("../PlayerPanel/MarginContainer/VBoxContainer/HBoxContainer/Previous"), NodePath("../PlayerPanel/MarginContainer/VBoxContainer/HBoxContainer/Next"), NodePath("../PlayerPanel/MarginContainer/VBoxContainer/Ready")]
+
+[node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=1384331362]
+script = ExtResource("2_2wvic")
+player_scene = ExtResource("3_2wvic")
+metadata/_custom_type_script = "uid://bmr56wy40ytar"

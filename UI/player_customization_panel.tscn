@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://blnkgtmegx5x0"]
+
+[ext_resource type="Script" uid="uid://d348ps7ye3nw3" path="res://src/ui/PlayerCustomization.cs" id="1_btbue"]
+[ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="2_k52hm"]
+[ext_resource type="Texture2D" uid="uid://imdnnatt8qx2" path="res://UI/Arrow-flipped.png" id="3_5tn1p"]
+[ext_resource type="Texture2D" uid="uid://cuvdfow0jo8ge" path="res://UI/Arrow.png" id="4_nr1jy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hu6fq"]
+atlas = ExtResource("2_k52hm")
+region = Rect2(0, 0, 32, 32)
+
+[node name="PlayerCustomizationPanel" type="PanelContainer" unique_id=1528501664 node_paths=PackedStringArray("PlayerLabel", "Preview", "Buttons")]
+script = ExtResource("1_btbue")
+Colors = PackedColorArray(1, 1, 1, 1, 0.8509804, 0.21176471, 0.21176471, 1, 0.8509804, 0.36862746, 0.12941177, 1, 0.8509804, 0.8509804, 0.21176471, 1, 0.42352942, 0.8509804, 0.42352942, 1, 0.42352942, 0.6666667, 0.8509804, 1, 0.42352942, 0.42352942, 0.8509804, 1, 0.8509804, 0.42352942, 0.8509804, 1)
+PlayerLabel = NodePath("MarginContainer/VBoxContainer/Label")
+Preview = NodePath("MarginContainer/VBoxContainer/PlayerPreview")
+Buttons = [NodePath("MarginContainer/VBoxContainer/HBoxContainer/Previous"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Next"), NodePath("MarginContainer/VBoxContainer/Ready")]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1565171550]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=507932784]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=941597357]
+layout_mode = 2
+text = "You"
+horizontal_alignment = 1
+
+[node name="PlayerPreview" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=259104839]
+layout_mode = 2
+texture = SubResource("AtlasTexture_hu6fq")
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=196959120]
+layout_mode = 2
+
+[node name="Previous" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1548579918]
+layout_mode = 2
+icon = ExtResource("3_5tn1p")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=497606818]
+layout_mode = 2
+text = "Color"
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1730396984]
+layout_mode = 2
+icon = ExtResource("4_nr1jy")
+flat = true
+icon_alignment = 1
+
+[node name="Ready" type="Button" parent="MarginContainer/VBoxContainer" unique_id=698073906]
+layout_mode = 2
+toggle_mode = true
+text = "Ready"
