@@ -1,44 +1,147 @@
 [gd_scene format=3 uid="uid://dxfkrv7bfbqp"]
 
-[ext_resource type="PackedScene" uid="uid://blnkgtmegx5x0" path="res://UI/player_customization_panel.tscn" id="1_xrgmn"]
+[ext_resource type="Script" uid="uid://bc2eu7ljkgsnh" path="res://src/Lobby/LobbyManager.cs" id="1_up7ya"]
 [ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="2_2wvic"]
-[ext_resource type="PackedScene" uid="uid://18vom1i4cb2w" path="res://Player/player.tscn" id="3_2wvic"]
+[ext_resource type="PackedScene" uid="uid://dlnxvwhdkkkxh" path="res://Player/player_lobby_state.tscn" id="2_xrgmn"]
+[ext_resource type="Script" uid="uid://cpdeu8fkjpbc6" path="res://src/ui_root_node.gd" id="3_tftiq"]
+[ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="4_g30ku"]
+[ext_resource type="Script" uid="uid://dvokuay223u6p" path="res://src/UI/PlayerColor.cs" id="5_up7ya"]
+[ext_resource type="Texture2D" uid="uid://imdnnatt8qx2" path="res://UI/Arrow-flipped.png" id="6_mcopp"]
+[ext_resource type="Texture2D" uid="uid://cuvdfow0jo8ge" path="res://UI/Arrow.png" id="7_nu6hm"]
+[ext_resource type="Script" uid="uid://deuog500vwcq5" path="res://src/UI/ReadyButton.cs" id="8_7pn7i"]
+[ext_resource type="Script" uid="uid://bdg8krgrhtgno" path="res://src/UI/OpponentColor.cs" id="9_7b1xw"]
+[ext_resource type="Script" uid="uid://bvr2j8xs3fudt" path="res://src/UI/OpponentReady.cs" id="10_wjc17"]
+[ext_resource type="Script" uid="uid://cx00ojxppvuvg" path="res://src/UI/Countdown.cs" id="12_mcopp"]
 
-[node name="Lobby" type="Node2D" unique_id=417242409]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hu6fq"]
+atlas = ExtResource("4_g30ku")
+region = Rect2(0, 0, 32, 32)
+
+[node name="Lobby" type="Node2D" unique_id=417242409 groups=["lobby"]]
 texture_filter = 1
+script = ExtResource("1_up7ya")
 
-[node name="UI" type="Control" parent="." unique_id=1058896974]
+[node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=1118106545]
+script = ExtResource("2_2wvic")
+player_scene = ExtResource("2_xrgmn")
+metadata/_custom_type_script = "uid://bmr56wy40ytar"
+
+[node name="UI" type="Control" parent="." unique_id=765226362]
 layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("3_tftiq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1324740439]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1142.0
-offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="PlayerCustomization" type="HBoxContainer" parent="UI" unique_id=370338480]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -81.0
-offset_bottom = 81.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 60
+theme_override_constants/separation = 120
 alignment = 1
 
-[node name="PlayerPanel" parent="UI/PlayerCustomization" unique_id=1528501664 instance=ExtResource("1_xrgmn")]
+[node name="PlayerCustomizationPanel" type="PanelContainer" parent="UI/HBoxContainer" unique_id=1528501664]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel" unique_id=1565171550]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer" unique_id=507932784]
 layout_mode = 2
 
-[node name="OpponentPanel" parent="UI/PlayerCustomization" unique_id=2067859637 node_paths=PackedStringArray("Buttons") instance=ExtResource("1_xrgmn")]
+[node name="Label" type="Label" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=941597357]
 layout_mode = 2
-IsOpponent = true
-Buttons = [NodePath("../PlayerPanel/MarginContainer/VBoxContainer/HBoxContainer/Previous"), NodePath("../PlayerPanel/MarginContainer/VBoxContainer/HBoxContainer/Next"), NodePath("../PlayerPanel/MarginContainer/VBoxContainer/Ready")]
+text = "You"
+horizontal_alignment = 1
 
-[node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=1384331362]
-script = ExtResource("2_2wvic")
-player_scene = ExtResource("3_2wvic")
-metadata/_custom_type_script = "uid://bmr56wy40ytar"
+[node name="PlayerPreview" type="TextureRect" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=259104839]
+layout_mode = 2
+texture = SubResource("AtlasTexture_hu6fq")
+stretch_mode = 5
+
+[node name="Color Selector" type="HBoxContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=196959120 node_paths=PackedStringArray("PlayerPreview")]
+layout_mode = 2
+script = ExtResource("5_up7ya")
+PlayerPreview = NodePath("../PlayerPreview")
+
+[node name="Previous" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1548579918]
+layout_mode = 2
+icon = ExtResource("6_mcopp")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=497606818]
+layout_mode = 2
+text = "Color"
+
+[node name="Next" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1730396984]
+layout_mode = 2
+icon = ExtResource("7_nu6hm")
+flat = true
+icon_alignment = 1
+
+[node name="Ready" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=698073906]
+layout_mode = 2
+toggle_mode = true
+text = "Ready"
+script = ExtResource("8_7pn7i")
+
+[node name="OpponentPanel" type="PanelContainer" parent="UI/HBoxContainer" unique_id=621758067]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HBoxContainer/OpponentPanel" unique_id=118094800]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/OpponentPanel/MarginContainer" unique_id=1016641067]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=629702301]
+layout_mode = 2
+text = "Your Opponent"
+horizontal_alignment = 1
+
+[node name="PlayerPreview" type="TextureRect" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1533108344]
+layout_mode = 2
+texture = SubResource("AtlasTexture_hu6fq")
+stretch_mode = 5
+flip_h = true
+script = ExtResource("9_7b1xw")
+
+[node name="Ready" type="Button" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1640790409]
+layout_mode = 2
+toggle_mode = true
+text = "Ready"
+script = ExtResource("10_wjc17")
+
+[node name="Label" type="Label" parent="UI" unique_id=337001022]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 180.0
+grow_horizontal = 2
+text = "#"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+script = ExtResource("12_mcopp")
+
+[node name="Map" type="Node2D" parent="." unique_id=376900960]
+
+[connection signal="pressed" from="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Previous" to="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnPreviousPressed"]
+[connection signal="pressed" from="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Next" to="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnNextPressed"]

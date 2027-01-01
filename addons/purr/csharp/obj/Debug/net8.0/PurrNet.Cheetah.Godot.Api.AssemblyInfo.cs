@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PurrNet.Cheetah.Godot.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf55dbe4babaa572e449cb738d906184ca123c9f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ac7c32e0173f6858e962f0f3f8771057c14046b5")]
 [assembly: System.Reflection.AssemblyProductAttribute("PurrNet.Cheetah.Godot.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PurrNet.Cheetah.Godot.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Square Up"
-run/main_scene="uid://bnwaev7xvxy0x"
+run/main_scene="uid://dxfkrv7bfbqp"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -43,6 +43,7 @@ enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg", "res://addons/
 [global_group]
 
 player=""
+lobby=""
 
 [gui]
 

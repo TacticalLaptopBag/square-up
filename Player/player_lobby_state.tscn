@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dlnxvwhdkkkxh"]
+
+[ext_resource type="Script" uid="uid://b6qhl4ylg8wtp" path="res://src/Lobby/PlayerLobbyState.cs" id="1_e2srr"]
+
+[node name="PlayerLobbyState" type="Node2D" unique_id=1261484856]
+script = ExtResource("1_e2srr")
+ColorPalette = PackedColorArray(1, 1, 1, 1, 0.8509804, 0.21176471, 0.21176471, 1, 0.8509804, 0.36862746, 0.12941177, 1, 0.8509804, 0.8509804, 0.21176471, 1, 0.42352942, 0.8509804, 0.42352942, 1, 0.425, 0.7649999, 0.85, 1, 0.42352942, 0.42352942, 0.8509804, 1, 0.8509804, 0.42352942, 0.8509804, 1)
+metadata/_custom_type_script = "uid://bwpv0layc62cw"
