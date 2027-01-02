@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="2_2wvic"]
 [ext_resource type="PackedScene" uid="uid://bj3bpjlxjubf5" path="res://Maps/test_map_1.tscn" id="2_nu6hm"]
 [ext_resource type="PackedScene" uid="uid://dlnxvwhdkkkxh" path="res://Player/player_lobby_state.tscn" id="2_xrgmn"]
+[ext_resource type="PackedScene" uid="uid://edy1tv6nc8nd" path="res://Maps/test_map_2.tscn" id="3_7b1xw"]
 [ext_resource type="Script" uid="uid://cpdeu8fkjpbc6" path="res://src/ui_root_node.gd" id="3_tftiq"]
 [ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="4_g30ku"]
 [ext_resource type="Script" uid="uid://dvokuay223u6p" path="res://src/UI/PlayerColor.cs" id="5_up7ya"]
@@ -22,7 +23,7 @@ region = Rect2(0, 0, 32, 32)
 [node name="Lobby" type="Node2D" unique_id=417242409 groups=["lobby"]]
 texture_filter = 1
 script = ExtResource("1_up7ya")
-maps = Array[PackedScene]([ExtResource("2_nu6hm")])
+maps = Array[PackedScene]([ExtResource("2_nu6hm"), ExtResource("3_7b1xw")])
 
 [node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=1118106545]
 script = ExtResource("2_2wvic")

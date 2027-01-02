@@ -62,16 +62,16 @@ stream_0/stream = ExtResource("5_od3ui")
 
 [node name="Player" type="CharacterBody2D" unique_id=914831272 node_paths=PackedStringArray("FlipSprites", "FlipNodes") groups=["player"]]
 texture_filter = 1
-collision_layer = 17
+collision_layer = 16
 collision_mask = 17
 script = ExtResource("1_4ntmi")
 FlipSprites = [NodePath("PlayerSprite"), NodePath("Gun/Pistol")]
 FlipNodes = [NodePath("Gun"), NodePath("Gun/Pistol")]
-Speed = 512.0
+Speed = 256.0
 AirSpeed = 1.0
-Acceleration = 10.0
-Deceleration = 8.0
-JumpHeight = 256.0
+Acceleration = 5.0
+Deceleration = 4.0
+JumpHeight = 128.0
 JumpTimeToPeak = 0.55
 JumpTimeToDescent = 0.45
 JumpBuffer = 0.3

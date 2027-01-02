@@ -3,9 +3,16 @@ namespace SquareUp;
 using PurrNet.Cheetah;
 using Godot;
 
+public struct PlayerDiedEvent : IEvent
+{
+    public PlayerID PlayerId;
+}
+
 public partial class PlayerController : SimulatedCharacterBody2D
 {
     public bool Enabled;
+
+    [Export] public int MaxHealth;
     
     [Export] public Node2D[] FlipSprites;
     [Export] public Node2D[] FlipNodes;
@@ -26,6 +33,9 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Export] public float JumpBuffer;
     [Export] public float CoyoteTime;
 
+    public int Health;
+    public bool Dead;
+
     public int FacingDirection = 1;
     
     public float FallGravity => (2.0f * JumpHeight / (JumpTimeToDescent * JumpTimeToDescent)) * GravityScale;
@@ -41,7 +51,35 @@ public partial class PlayerController : SimulatedCharacterBody2D
     private float _lastJumpRequestTime;
     private float _lastGroundedTime;
     private bool _jumped;
-    private int _inputDirection = 1;
+    public int InputDirection = 1;
+
+    [Signal]
+    public delegate void PlayerDiedEventHandler(PlayerController player);
+
+    [On<Events.Spawned>]
+    void Begin()
+    {
+        Health = MaxHealth;
+    }
+
+    [On<PlayerDiedEvent>]
+    void OnPlayerDied(PlayerDiedEvent e)
+    {
+        if (e.PlayerId == OwnerId)
+        {
+            View(() =>
+            {
+                GD.Print("D'OH!");
+                EmitSignalPlayerDied(this);
+            });
+            
+            QueueFree();
+        }
+        else
+        {
+            Enabled = false;
+        }
+    }
 
     [On<GameStartedEvent>]
     void OnGameStarted(GameStartedEvent e)
@@ -102,10 +140,10 @@ public partial class PlayerController : SimulatedCharacterBody2D
         if (justHitWall)
         {
             _controlVelocity.X = 0;
-            _inputDirection *= -1;
+            InputDirection *= -1;
         }
 
-        var inputX = Input.GetActionStrength("move") * _inputDirection;
+        var inputX = Input.GetActionStrength("move") * InputDirection;
         var speed = IsOnFloor() ? Speed : Speed * AirSpeed;
         var direction = new Vector2(inputX, 0);
 
@@ -116,33 +154,38 @@ public partial class PlayerController : SimulatedCharacterBody2D
 
         _previousIsOnWall = IsOnWall();
         
-        if (_inputDirection > 0)
+        if (InputDirection > 0)
         {
             FacingDirection = 1;
-        } else if (_inputDirection < 0)
+        } else if (InputDirection < 0)
         {
             FacingDirection = -1;
         }
         if (_previousFacingDirection != FacingDirection)
         {
-            View(() => {
-                // Flip sprites
-                foreach (var node in FlipSprites)
-                {
-                    node.Set("flip_h", FacingDirection < 0);
-                }
-            });
-            
-            // Flip position
-            foreach (var node in FlipNodes)
-            {
-                var flippedPos = node.Position;
-                flippedPos.X *= -1;
-                node.Position = flippedPos;
-            }
+            FlipCharacter();
         }
 
         _previousFacingDirection = FacingDirection;
+    }
+
+    public void FlipCharacter()
+    {
+        View(() => {
+            // Flip sprites
+            foreach (var node in FlipSprites)
+            {
+                node.Set("flip_h", FacingDirection < 0);
+            }
+        });
+            
+        // Flip position
+        foreach (var node in FlipNodes)
+        {
+            var flippedPos = node.Position;
+            flippedPos.X *= -1;
+            node.Position = flippedPos;
+        }
     }
 
     [Simulate]
@@ -159,6 +202,23 @@ public partial class PlayerController : SimulatedCharacterBody2D
             {
                 _jumped = false;
             }
+        }
+    }
+
+    [Command]
+    public void TakeDamage([Sender] PlayerID sender = default)
+    {
+        View(() => GD.Print("owchie :("));
+        Health -= 1;
+
+        if (!Dead && Health <= 0)
+        {
+            Dead = true;
+            var diedEvent = new PlayerDiedEvent
+            {
+                PlayerId = OwnerId,
+            };
+            Match.Send(diedEvent);
         }
     }
     

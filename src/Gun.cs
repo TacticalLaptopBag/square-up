@@ -5,6 +5,8 @@ using PurrNet.Cheetah;
 
 public partial class Gun : SimulatedIdentity2D
 {
+    public bool Enabled;
+    
     [Export] public PackedScene BulletScene;
     
     [Export] private int maxAmmo = 3;
@@ -28,9 +30,23 @@ public partial class Gun : SimulatedIdentity2D
         _player = GetParent<PlayerController>();
     } 
     
+    [On<GameStartedEvent>]
+    void OnGameStarted(GameStartedEvent e)
+    {
+        Enabled = true;
+    }
+
+    [On<PlayerDiedEvent>]
+    void OnPlayerDied()
+    {
+        Enabled = false;
+    }
+
     [Simulate]
     void SimulateControl()
     {
+        if(!Enabled) return;
+        
         // Handle reload timer expiry - refill ammo when ready
         if (reloadTimer > 0f)
         {

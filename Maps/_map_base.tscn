@@ -4,9 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bnxu8n5f77x6a" path="res://Player/player_character.tscn" id="2_revnl"]
 [ext_resource type="Script" uid="uid://cpdeu8fkjpbc6" path="res://src/ui_root_node.gd" id="3_ivq4n"]
 [ext_resource type="Script" uid="uid://cxystv40ob6v" path="res://src/UI/ReadyLabel.cs" id="4_fwf7i"]
+[ext_resource type="Script" uid="uid://cxhcdy1y07myw" path="res://src/UI/WinnerPanel.cs" id="5_fwf7i"]
+[ext_resource type="Texture2D" uid="uid://dhhtkfk4myxgh" path="res://UI/you're winner.png" id="5_revnl"]
+[ext_resource type="Texture2D" uid="uid://xifeqnvcv18v" path="res://UI/loser.jpg" id="6_ivq4n"]
 
-[node name="Test Map 1" type="Node2D" unique_id=833310820 groups=["map"]]
+[node name="Map Base" type="Node2D" unique_id=833310820 groups=["map"]]
 script = ExtResource("1_0jlhe")
+StartTime = 1.0
 PlayerScene = ExtResource("2_revnl")
 
 [node name="LeftPlayerSpawn" type="Node2D" parent="." unique_id=619087222]
@@ -39,3 +43,78 @@ vertical_alignment = 1
 uppercase = true
 resize_font_to_fit = true
 script = ExtResource("4_fwf7i")
+
+[node name="WinnerPanel" type="PanelContainer" parent="UI" unique_id=1464864099]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_fwf7i")
+ShowOnWin = true
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/WinnerPanel" unique_id=189297907]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/WinnerPanel/MarginContainer" unique_id=1769620850]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/WinnerPanel/MarginContainer/VBoxContainer" unique_id=459856109]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("5_revnl")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="LoserPanel" type="PanelContainer" parent="UI" unique_id=1375752004]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_fwf7i")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/LoserPanel" unique_id=819668008]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LoserPanel/MarginContainer" unique_id=437281706]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/LoserPanel/MarginContainer/VBoxContainer" unique_id=1774020972]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("6_ivq4n")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/LoserPanel/MarginContainer/VBoxContainer" unique_id=1183723086]
+layout_mode = 2
+text = "You died!"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -19,6 +19,8 @@ public partial class GameManager : SimulatedIdentity2D
     
     [Signal]
     public delegate void GameStartedEventHandler();
+    [Signal]
+    public delegate void PlayerDiedEventHandler(PlayerLobbyState player);
 
     [On<Events.Spawned>]
     void SpawnPlayers()
@@ -37,7 +39,10 @@ public partial class GameManager : SimulatedIdentity2D
             
             character.GlobalPosition = spawnPoint.GlobalPosition;
             character.Enabled = false;
-            // TODO: Face character to the left if spawn is flipped
+            if (nextSpawnPoint == 1)
+            {
+                character.InputDirection = -1;
+            }
 
             character.GiveOwnership(player.OwnerId);
             
@@ -50,6 +55,15 @@ public partial class GameManager : SimulatedIdentity2D
     {
         // Start the start timer
         _startTimer = StartTime;
+    }
+
+    [On<PlayerDiedEvent>, Local]
+    void OnPlayerDied(PlayerDiedEvent e)
+    {
+        if (Match.TryGetPlayer(e.PlayerId, out PlayerLobbyState player))
+        {
+            EmitSignalPlayerDied(player);
+        }
     }
 
     [Simulate]

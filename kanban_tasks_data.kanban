@@ -11,20 +11,23 @@
 			"uuid": "68e53431-2402-47b3-963d-1c4ca0e6cb3d",
 			"title": "Todo",
 			"tasks": [
+				"48cebda3-b77e-4d76-8cc0-8454a2d19f18",
+				"0d0c67fc-c7fd-4841-88ce-22fd4e22391b",
 				"0d8ea3be-12d7-4c20-be33-061f3f2ddaea",
 				"95f128e0-6c24-4ab7-b4dd-7226046856a1",
 				"e61a8380-06a1-42f3-8ecc-412b4ddd9a33",
 				"9cd98c85-458c-4bd9-9386-e819bb12ae72",
 				"1d2901e3-5153-4e32-9ebf-f9c070f7b064",
 				"37517e12-ee24-40b5-aa94-decc242e4a22",
-				"ebe25b50-17e0-474c-9480-c8df34314563"
+				"ebe25b50-17e0-474c-9480-c8df34314563",
+				"37541d01-fa00-4069-8155-44f7963c43cb"
 			]
 		},
 		{
 			"uuid": "68b3be1a-29a5-452c-af53-6956c89ce64f",
 			"title": "Doing",
 			"tasks": [
-				"d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613"
+				"604d5a58-a69d-49eb-8197-be582d423b51"
 			]
 		},
 		{
@@ -33,7 +36,8 @@
 			"tasks": [
 				"d741bf4c-0f98-456a-ac31-7a86f1c14a55",
 				"0c74eab3-445e-4e8e-9441-980ca4bad9af",
-				"7e5a44a2-c4ec-40b8-97ba-1289b8c323b1"
+				"7e5a44a2-c4ec-40b8-97ba-1289b8c323b1",
+				"d7ee6dcf-5e14-4b6c-877b-2c7c3dfc1613"
 			]
 		}
 	],
@@ -112,6 +116,34 @@
 			"uuid": "ebe25b50-17e0-474c-9480-c8df34314563",
 			"title": "Power Up - Sticky Walls",
 			"description": "Players stick to walls and must jump to unstick from them",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "604d5a58-a69d-49eb-8197-be582d423b51",
+			"title": "Health and dying",
+			"description": "",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "0d0c67fc-c7fd-4841-88ce-22fd4e22391b",
+			"title": "Map voting system",
+			"description": "",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "48cebda3-b77e-4d76-8cc0-8454a2d19f18",
+			"title": "Player scaling?",
+			"description": "The players feel large in comparison to the tileset. Should the tiles be enlarged, or the player shrunk?",
+			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
+			"steps": []
+		},
+		{
+			"uuid": "37541d01-fa00-4069-8155-44f7963c43cb",
+			"title": "Main menu",
+			"description": "",
 			"category": "df314999-ed7f-41bf-b711-38d333d7fa3b",
 			"steps": []
 		}

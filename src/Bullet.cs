@@ -24,9 +24,10 @@ public partial class Bullet : SimulatedArea2D
     [On<Events.Touched2D>]
     void Touched(Events.Touched2D touched)
     {
-        if (touched.Other is PlayerController)
+        if (touched.Other is PlayerController player)
         {
-            View(() => GD.Print("Hit player!"));
+            View(() => GD.Print("Collided with player!"));
+            player.TakeDamage();
         }
 
         QueueFree();
