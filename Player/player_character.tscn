@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnxu8n5f77x6a"]
 
 [ext_resource type="Script" uid="uid://blvc5mkt0i85c" path="res://src/PlayerController.cs" id="1_4ntmi"]
+[ext_resource type="Script" uid="uid://4j1itkfqae2m" path="res://src/PlayerSprite.cs" id="3_gqsy7"]
 [ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="3_gwnis"]
 [ext_resource type="Script" uid="uid://d3m328gt3jsln" path="res://src/Gun.cs" id="4_fhl08"]
 [ext_resource type="Texture2D" uid="uid://bf7e6807adb0o" path="res://Player/Guns/Pistol.png" id="4_k53q1"]
@@ -8,9 +9,8 @@
 [ext_resource type="AudioStream" uid="uid://8mxwkekmaxsp" path="res://Player/Guns/Titan Handgun.wav" id="5_od3ui"]
 [ext_resource type="PackedScene" uid="uid://ikc0qxiabk4r" path="res://Player/Guns/bullet.tscn" id="5_vtle1"]
 [ext_resource type="Script" uid="uid://bhlmxkydw7qla" path="res://src/audio_player_signal_receiver.gd" id="6_vtle1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
-size = Vector2(32, 32)
+[ext_resource type="Texture2D" uid="uid://cuvdfow0jo8ge" path="res://UI/Arrow.png" id="9_36np3"]
+[ext_resource type="Script" uid="uid://bql01bt1fcard" path="res://src/SelfIndicator.cs" id="10_gqsy7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fhl08"]
 atlas = ExtResource("3_gwnis")
@@ -51,6 +51,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_p681n"]
+radius = 16.0
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8fba5"]
 playback_mode = 2
 random_pitch = 1.2599211
@@ -74,21 +77,18 @@ JumpTimeToDescent = 0.45
 JumpBuffer = 0.3
 CoyoteTime = 0.15
 Rewind = null
-metadata/_custom_type_script = "uid://dgbbiugv1hlfi"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610505354]
-shape = SubResource("RectangleShape2D_gwnis")
-
-[node name="Player" type="Node2D" parent="." unique_id=1178153936]
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1380255807]
 sprite_frames = SubResource("SpriteFrames_od3ui")
+script = ExtResource("3_gqsy7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610505354]
+shape = SubResource("CircleShape2D_p681n")
 
 [node name="Gun" type="Node2D" parent="." unique_id=507920656]
 position = Vector2(33, 0)
 script = ExtResource("4_fhl08")
 BulletScene = ExtResource("5_vtle1")
-metadata/_custom_type_script = "uid://bwpv0layc62cw"
 
 [node name="GunShotAudioPlayer" type="AudioStreamPlayer2D" parent="Gun" unique_id=1476296581]
 stream = SubResource("AudioStreamRandomizer_8fba5")
@@ -101,6 +101,32 @@ script = ExtResource("6_vtle1")
 [node name="Pistol" type="Sprite2D" parent="Gun" unique_id=829123038]
 position = Vector2(-9, 3)
 texture = ExtResource("4_k53q1")
+
+[node name="Self Indicator" type="Node2D" parent="." unique_id=260994667]
+script = ExtResource("10_gqsy7")
+
+[node name="Arrow" type="Sprite2D" parent="Self Indicator" unique_id=1688417651]
+position = Vector2(0, -48)
+rotation = 1.5707964
+texture = ExtResource("9_36np3")
+
+[node name="Label" type="Label" parent="Self Indicator" unique_id=1088208638]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -84.0
+offset_right = 20.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 4
+text = "You"
+horizontal_alignment = 1
 
 [connection signal="Reloaded" from="Gun" to="Gun/GunReloadAudioPlayer" method="play_sound"]
 [connection signal="Shot" from="Gun" to="Gun/GunShotAudioPlayer" method="play_sound"]

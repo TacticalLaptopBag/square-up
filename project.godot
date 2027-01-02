@@ -44,6 +44,7 @@ enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg", "res://addons/
 
 player=""
 lobby=""
+map=""
 
 [gui]
 

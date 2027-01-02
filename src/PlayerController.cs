@@ -5,6 +5,8 @@ using Godot;
 
 public partial class PlayerController : SimulatedCharacterBody2D
 {
+    public bool Enabled;
+    
     [Export] public Node2D[] FlipSprites;
     [Export] public Node2D[] FlipNodes;
     
@@ -41,9 +43,17 @@ public partial class PlayerController : SimulatedCharacterBody2D
     private bool _jumped;
     private int _inputDirection = 1;
 
+    [On<GameStartedEvent>]
+    void OnGameStarted(GameStartedEvent e)
+    {
+        Enabled = true;
+    }
+
     [Simulate]
     void SimulateGravity()
     {
+        if (!Enabled) return;
+        
         if (_gravityVelocity.Y > 0 && IsOnFloor())
         {
             _gravityVelocity = Vector2.Zero;
@@ -86,6 +96,8 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Simulate]
     void SimulateControl()
     {
+        if (!Enabled) return;
+        
         var justHitWall = !_previousIsOnWall && IsOnWall();
         if (justHitWall)
         {
@@ -104,10 +116,10 @@ public partial class PlayerController : SimulatedCharacterBody2D
 
         _previousIsOnWall = IsOnWall();
         
-        if (direction.X > 0)
+        if (_inputDirection > 0)
         {
             FacingDirection = 1;
-        } else if (direction.X < 0)
+        } else if (_inputDirection < 0)
         {
             FacingDirection = -1;
         }
@@ -136,6 +148,8 @@ public partial class PlayerController : SimulatedCharacterBody2D
     [Simulate]
     void SimulateMovement()
     {
+        if (!Enabled) return;
+        
         Velocity = _controlVelocity + _gravityVelocity;
         MoveAndSlide();
         if (IsOnFloor())

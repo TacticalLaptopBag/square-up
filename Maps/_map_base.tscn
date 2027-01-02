@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djgs1a51m1hme"]
+
+[ext_resource type="Script" uid="uid://b6d84bpxq6btw" path="res://src/GameManager.cs" id="1_0jlhe"]
+[ext_resource type="PackedScene" uid="uid://bnxu8n5f77x6a" path="res://Player/player_character.tscn" id="2_revnl"]
+[ext_resource type="Script" uid="uid://cpdeu8fkjpbc6" path="res://src/ui_root_node.gd" id="3_ivq4n"]
+[ext_resource type="Script" uid="uid://cxystv40ob6v" path="res://src/UI/ReadyLabel.cs" id="4_fwf7i"]
+
+[node name="Test Map 1" type="Node2D" unique_id=833310820 groups=["map"]]
+script = ExtResource("1_0jlhe")
+PlayerScene = ExtResource("2_revnl")
+
+[node name="LeftPlayerSpawn" type="Node2D" parent="." unique_id=619087222]
+position = Vector2(160, 544)
+
+[node name="RightPlayerSpawn" type="Node2D" parent="." unique_id=907583241]
+position = Vector2(992, 544)
+
+[node name="UI" type="Control" parent="." unique_id=1394374861]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_ivq4n")
+
+[node name="Ready Label" type="Label" parent="UI" unique_id=1183178717]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 128.0
+offset_bottom = 188.0
+grow_horizontal = 2
+text = "READY..."
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+resize_font_to_fit = true
+script = ExtResource("4_fwf7i")

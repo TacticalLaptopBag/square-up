@@ -8,7 +8,11 @@ namespace SquareUp.Lobby;
 public partial class LobbyManager : SimulatedIdentity2D
 {
     [Export] public float ReadyTimer = 3f;
+    [Export] public PackedScene[] maps;
+    
     public float ReadyStartTime;
+    
+    private Node2D MapParent => GetNode<Node2D>("Map");
 
     [Simulate]
     void SimulateCheckReady()
@@ -47,6 +51,10 @@ public partial class LobbyManager : SimulatedIdentity2D
             lobbyState.LobbyReady = false;
         }
 
-        GetTree().ChangeSceneToFile("res://game.tscn");
+        View(() => GetNode<Control>("LobbyUI").Visible = false);
+        var chosenMapIdx = GD.RandRange(0, maps.Length - 1);
+        var chosenMap = maps[chosenMapIdx];
+        var map = chosenMap.Instantiate();
+        MapParent.AddChild(map);
     }
 }

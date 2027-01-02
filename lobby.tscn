@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc2eu7ljkgsnh" path="res://src/Lobby/LobbyManager.cs" id="1_up7ya"]
 [ext_resource type="Script" uid="uid://bmr56wy40ytar" path="res://addons/purr/runtime/purr_player_spawner_2d.gd" id="2_2wvic"]
+[ext_resource type="PackedScene" uid="uid://bj3bpjlxjubf5" path="res://Maps/test_map_1.tscn" id="2_nu6hm"]
 [ext_resource type="PackedScene" uid="uid://dlnxvwhdkkkxh" path="res://Player/player_lobby_state.tscn" id="2_xrgmn"]
 [ext_resource type="Script" uid="uid://cpdeu8fkjpbc6" path="res://src/ui_root_node.gd" id="3_tftiq"]
 [ext_resource type="Texture2D" uid="uid://btogodb85tyn6" path="res://Player/Player.png" id="4_g30ku"]
@@ -12,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bdg8krgrhtgno" path="res://src/UI/OpponentColor.cs" id="9_7b1xw"]
 [ext_resource type="Script" uid="uid://bvr2j8xs3fudt" path="res://src/UI/OpponentReady.cs" id="10_wjc17"]
 [ext_resource type="Script" uid="uid://cx00ojxppvuvg" path="res://src/UI/Countdown.cs" id="12_mcopp"]
+[ext_resource type="Script" uid="uid://cmjgbu67cpeat" path="res://src/UI/RoomCode.cs" id="14_7pn7i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hu6fq"]
 atlas = ExtResource("4_g30ku")
@@ -20,20 +22,21 @@ region = Rect2(0, 0, 32, 32)
 [node name="Lobby" type="Node2D" unique_id=417242409 groups=["lobby"]]
 texture_filter = 1
 script = ExtResource("1_up7ya")
+maps = Array[PackedScene]([ExtResource("2_nu6hm")])
 
 [node name="PurrPlayerSpawner2D" type="Node2D" parent="." unique_id=1118106545]
 script = ExtResource("2_2wvic")
 player_scene = ExtResource("2_xrgmn")
 metadata/_custom_type_script = "uid://bmr56wy40ytar"
 
-[node name="UI" type="Control" parent="." unique_id=765226362]
+[node name="LobbyUI" type="Control" parent="." unique_id=765226362]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
 script = ExtResource("3_tftiq")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1324740439]
+[node name="HBoxContainer" type="HBoxContainer" parent="LobbyUI" unique_id=1324740439]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,92 +46,92 @@ grow_vertical = 2
 theme_override_constants/separation = 120
 alignment = 1
 
-[node name="PlayerCustomizationPanel" type="PanelContainer" parent="UI/HBoxContainer" unique_id=1528501664]
+[node name="PlayerCustomizationPanel" type="PanelContainer" parent="LobbyUI/HBoxContainer" unique_id=1528501664]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel" unique_id=1565171550]
+[node name="MarginContainer" type="MarginContainer" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel" unique_id=1565171550]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer" unique_id=507932784]
+[node name="VBoxContainer" type="VBoxContainer" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer" unique_id=507932784]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=941597357]
+[node name="Label" type="Label" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=941597357]
 layout_mode = 2
 text = "You"
 horizontal_alignment = 1
 
-[node name="PlayerPreview" type="TextureRect" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=259104839]
+[node name="PlayerPreview" type="TextureRect" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=259104839]
 layout_mode = 2
 texture = SubResource("AtlasTexture_hu6fq")
 stretch_mode = 5
 
-[node name="Color Selector" type="HBoxContainer" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=196959120 node_paths=PackedStringArray("PlayerPreview")]
+[node name="Color Selector" type="HBoxContainer" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=196959120 node_paths=PackedStringArray("PlayerPreview")]
 layout_mode = 2
 script = ExtResource("5_up7ya")
 PlayerPreview = NodePath("../PlayerPreview")
 
-[node name="Previous" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1548579918]
+[node name="Previous" type="Button" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1548579918]
 layout_mode = 2
 icon = ExtResource("6_mcopp")
 flat = true
 icon_alignment = 1
 
-[node name="Label" type="Label" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=497606818]
+[node name="Label" type="Label" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=497606818]
 layout_mode = 2
 text = "Color"
 
-[node name="Next" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1730396984]
+[node name="Next" type="Button" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" unique_id=1730396984]
 layout_mode = 2
 icon = ExtResource("7_nu6hm")
 flat = true
 icon_alignment = 1
 
-[node name="Ready" type="Button" parent="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=698073906]
+[node name="Ready" type="Button" parent="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer" unique_id=698073906]
 layout_mode = 2
 toggle_mode = true
 text = "Ready"
 script = ExtResource("8_7pn7i")
 
-[node name="OpponentPanel" type="PanelContainer" parent="UI/HBoxContainer" unique_id=621758067]
+[node name="OpponentPanel" type="PanelContainer" parent="LobbyUI/HBoxContainer" unique_id=621758067]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/HBoxContainer/OpponentPanel" unique_id=118094800]
+[node name="MarginContainer" type="MarginContainer" parent="LobbyUI/HBoxContainer/OpponentPanel" unique_id=118094800]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/OpponentPanel/MarginContainer" unique_id=1016641067]
+[node name="VBoxContainer" type="VBoxContainer" parent="LobbyUI/HBoxContainer/OpponentPanel/MarginContainer" unique_id=1016641067]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=629702301]
+[node name="Label" type="Label" parent="LobbyUI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=629702301]
 layout_mode = 2
 text = "Your Opponent"
 horizontal_alignment = 1
 
-[node name="PlayerPreview" type="TextureRect" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1533108344]
+[node name="PlayerPreview" type="TextureRect" parent="LobbyUI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1533108344]
 layout_mode = 2
 texture = SubResource("AtlasTexture_hu6fq")
 stretch_mode = 5
 flip_h = true
 script = ExtResource("9_7b1xw")
 
-[node name="Ready" type="Button" parent="UI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1640790409]
+[node name="Ready" type="Button" parent="LobbyUI/HBoxContainer/OpponentPanel/MarginContainer/VBoxContainer" unique_id=1640790409]
 layout_mode = 2
 toggle_mode = true
 text = "Ready"
 script = ExtResource("10_wjc17")
 
-[node name="Label" type="Label" parent="UI" unique_id=337001022]
+[node name="Countdown" type="Label" parent="LobbyUI" unique_id=337001022]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -141,7 +144,23 @@ vertical_alignment = 1
 resize_font_to_fit = true
 script = ExtResource("12_mcopp")
 
+[node name="Room Code" type="Label" parent="LobbyUI" unique_id=1587010451]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -143.0
+offset_right = 20.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Connecting..."
+script = ExtResource("14_7pn7i")
+
 [node name="Map" type="Node2D" parent="." unique_id=376900960]
 
-[connection signal="pressed" from="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Previous" to="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnPreviousPressed"]
-[connection signal="pressed" from="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Next" to="UI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnNextPressed"]
+[connection signal="pressed" from="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Previous" to="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnPreviousPressed"]
+[connection signal="pressed" from="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector/Next" to="LobbyUI/HBoxContainer/PlayerCustomizationPanel/MarginContainer/VBoxContainer/Color Selector" method="OnNextPressed"]
